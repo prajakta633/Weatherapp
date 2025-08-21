@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+<body class="bg-[url('images/bg_image.jpg')] bg-cover bg-no-repeat min-h-screen p-5 flex flex-col items-center gap-4">
+    <div class="flex items-center gap-3 ">
+        <div class="text-white text-2xl font-bold">Weather App</div>
+        <img src="{% static 'images/116.png' %}" alt="">
+    </div>
+    <form action="" class="flex items-center gap-4 w-sm hover:scale-105 delay-500 ease-in-out">
+        <input placeholder="Enter the city" name="city" type="text" class="bg-white/20 px-10 py-2 rounded-2xl placeholder:text-white/80 placeholder:font-bold focus:outline-white w-sm ">
+        <button><i class='bxr  bx-search  text-2xl text-white bg-white/20 p-3 rounded-full'  ></i> </button>
+    </form>
+    <div class="flex bg-white/20 p-5 w-sm justify-between rounded-2xl hover:scale-105 delay-500 ease-in-out">
+        <div class="text-white text-2xl">
+            <p class="text-2xl font-semibold">{{temperature}}&deg;C</p>
+            <p class="font-semibold text-sm">Now</p>
+            <p class="font-semibold mt-3">{{city}},{{country}}</p>
+        </div>
+        <img src="{% static 'images/113.png' %}" alt="" class="h-25">
+    </div>
+    <div class="flex p-4 bg-[#55CEE2] rounded-2xl gap-7 w-sm justify-between hover:scale-105 delay-500 ease-in-out">
+
+        <div class="flex flex-col text-white justify-between">
+            <img src="{{icon_url}}" alt="">
+            <div class="mb-10">
+                <p class="text-2xl font-bold">{{weather}}</p>
+                <p class="font-semibold">{{description}}</p>
+            </div>
+            
+        </div>
+        <div class="flex flex-col gap-4 mt-5 justify-between ">
+        <div class="p-3 bg-white/20 text-white flex items-center gap-3 rounded-2xl ">
+            <i class='bxr  bx-thermometer text-2xl' ></i> 
+            <div class="flex flex-col">
+                <p class="font-bold text-2xl">{{temperature}}&deg;C</p>
+                <p class="text-sm text-right ">Temperature</p>
+            </div>
+        </div>
+        <div class="p-3 bg-white/20 text-white flex items-center gap-3 rounded-2xl ">
+            <i class='bxr  bx-tachometer text-2xl' ></i> 
+            <div class="flex flex-col">
+                <p class="font-bold text-2xl">{{wind_speed}} m/s</p>
+                <p class="text-sm text-right ">Wind Speed</p>
+            </div>
+        </div>
+        <div class="p-3 bg-white/20 text-white flex items-center gap-3 rounded-2xl ">
+            <i class='bxr  bx-cloud-rain-wind text-2xl' ></i> 
+            <div class="flex flex-col">
+                <p class="font-bold text-2xl">{{humidity}}%</p>
+                <p class="text-sm text-right ">Humidity</p>
+            </div>
+        </div>
+        
+
+    </div>
+    <button onclick="speakWeather()"
+    class="fixed bottom-4 px-3 py-1 text-sm bg-white/20 text-black rounded-2xl hover:bg-white/30 transition">
+    🔊 Speak Weather
+</button>
+<script>
+    function speakWeather() {
+        // Collect weather data from template variables
+        let temp = "{{temperature}}";
+        let wind = "{{wind_speed}}";
+        let humidity = "{{humidity}}";
+        let city = "{{city}}";
+    
+        let text = `Hello, The weather in ${city}. 
+                    The temperature is ${temp} degrees Celsius. 
+                    Wind speed is ${wind} meters per second. 
+                    Humidity is ${humidity} percent.`;
+    
+        
+        let speech = new SpeechSynthesisUtterance(text);
+        speech.lang = "en-US";   
+        speech.pitch = 1;        
+        speech.rate = 1;         
+        speech.volume = 1;       
+    
+        window.speechSynthesis.speak(speech);
+    }
+    </script>
+    
+    
+</body>
+</html>
